@@ -61,13 +61,16 @@ graph TD
 ## 🧪 Lab Exercises
 - [Lab 01: Static Route Configuration](./labs/lab01-static-routes.md)
 - [Lab 02: Routing Table Analysis](./labs/lab02-routing-table.md)
+- [Lab 03: Basic OSPF Configuration](./labs/lab03-ospf-basics.md)
+- [Lab 04: Troubleshooting Routing Loops](./labs/lab04-troubleshooting-loops.md)
 
 ## 📝 Practice Questions
 - [Quiz: Routing Fundamentals](./quiz/routing-basics-quiz.md)
 
 ## 🔗 Additional Resources
-- [Routing Commands Reference](./resources/routing-commands.md)
-- [Routing Protocol Comparison](./resources/routing-protocols.md)
+- [👨‍🏫 Lecturer Guide: Session 05](./LECTURER_GUIDE.md)
+- [Routing Protocols Comparison](./resources/routing-protocols.md)
+- [Administrative Distance Cheat Sheet](./resources/ad-cheat-sheet.md)
 
 ---
 

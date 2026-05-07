@@ -402,6 +402,47 @@ Monitoring: Monitor for security events
 Documentation: Maintain security documentation
 ```
 
+> [!IMPORTANT]
+> A Switch is a Layer 2 device that makes forwarding decisions based on **MAC Addresses**. In MikroTik, switching is handled either by the dedicated **Switch Chip** (fast) or by the CPU via a **Bridge** (flexible but slower).
+
+## How a Switch Works
+
+Switches use a **MAC Address Table** (also called SAT or CAM table) to map MAC addresses to physical ports.
+
+### The Forwarding Process:
+1. **Learning**: When a frame arrives, the switch records the source MAC and the port it arrived on.
+2. **Flooding**: If the destination MAC is unknown (or is a broadcast), the switch sends the frame out of all ports except the source.
+3. **Forwarding**: If the destination MAC is known, the switch sends the frame only to the specific port where that MAC is located.
+4. **Filtering**: If the destination MAC is on the same port as the source, the frame is dropped.
+
+---
+
+## 🛠️ MikroTik Switching: Bridge vs. Switch Chip
+
+| Feature | Bridge (Software) | Switch Chip (Hardware) |
+| :--- | :--- | :--- |
+| **Processing** | CPU | Dedicated ASIC |
+| **Performance** | Limited by CPU | Wire-speed (Zero latency) |
+| **Features** | Full RouterOS features (Firewall, etc.) | Limited to Switch menu features |
+| **Best For** | Complex logic, VLAN filtering on low-end gear | High-speed throughput, trunking |
+
+> [!TIP]
+> **Hardware Offloading (HW Offload)**: In MikroTik Bridges, always look for the `H` flag. This means the bridge is delegating the work to the Switch Chip, giving you the best of both worlds.
+
+---
+
+## Switching Methods
+
+1. **Store-and-Forward**: The switch receives the entire frame, checks the FCS for errors, and then forwards it. (Most reliable, used by MikroTik).
+2. **Cut-Through**: The switch starts forwarding as soon as the destination MAC is read. (Lowest latency, but forwards errors).
+
+---
+
+## ⚠️ Common Switching Issues
+- **Broadcast Storms**: Often caused by loops in the network.
+- **Loop Protection**: MikroTik uses **STP (Spanning Tree Protocol)** to detect and block redundant paths that create loops.
+
+
 ---
 
 ## 🎓 Summary
@@ -426,3 +467,7 @@ Documentation: Maintain security documentation
 - **Security:** Implement multiple security layers
 - **Monitoring:** Track performance and security events
 - **Documentation:** Maintain network documentation 
+
+---
+
+**Next:** [MAC Addressing and ARP](./mac-addressing-arp.md)

@@ -63,6 +63,7 @@ graph TD
 - [Quiz: IP Addressing and Subnetting](./quiz/ip-addressing-quiz.md)
 
 ## 🔗 Additional Resources
+- [👨‍🏫 Lecturer Guide: Session 04](./LECTURER_GUIDE.md)
 - [Subnetting Calculator Reference](./resources/subnetting-calculator.md)
 - [IP Address Cheat Sheet](./resources/ip-cheat-sheet.md)
 

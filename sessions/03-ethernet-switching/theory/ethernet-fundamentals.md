@@ -170,6 +170,23 @@ If collision detected, transmission stops immediately
 Jamming signal sent to ensure all devices detect collision
 ```
 
+---
+
+## 🔌 Auto-MDIX: The Cable Problem Solver
+
+> [!TIP]
+> In the "Old Days" of networking, you needed a **Crossover Cable** to connect two routers or two switches. Today, thanks to **Auto-MDIX**, you can use any standard cable.
+
+**Auto-MDIX (Automatic Medium-Dependent Interface Crossover)** is a feature that automatically detects the required cable connection type (straight-through or crossover) and configures the connection appropriately.
+
+- **How it works**: The electronics inside the MikroTik port "flip" the transmit (TX) and receive (RX) pairs if it detects that the other side is also trying to talk on the same pins.
+- **Why it matters**: It eliminates the need for specialized cables and prevents "No Link" issues caused by using the wrong cable type.
+- **Requirement**: For Auto-MDIX to work, **Auto-Negotiation** must be enabled on the interface.
+
+---
+
+## Collision vs. Broadcast Domains
+
 ### Collision Resolution
 ```
 Backoff Algorithm: Random delay before retransmission
@@ -250,6 +267,22 @@ No Collisions: Each connection is independent
 Scalability: Easy to add/remove devices
 Reliability: No shared medium failures
 ```
+
+---
+
+## 🛠️ Physical Layer Verification (Auto-MDIX)
+
+Before configuring software, you must ensure the physical link is solid.
+
+### Exercise: Testing the Cable
+1. Connect two MikroTik routers using a **Straight-through** cable.
+2. Observe the LEDs on the ports. 
+3. Check the interface status in Winbox:
+   ```routeros
+   /interface ethernet print
+   ```
+4. **Observation**: Does the link show `R` (Running)? 
+5. **Conclusion**: Modern MikroTik ports use **Auto-MDIX** to automatically swap TX/RX pairs, allowing two routers to connect perfectly even without a crossover cable.
 
 ---
 

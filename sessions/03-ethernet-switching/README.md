@@ -56,6 +56,7 @@ graph TD
 - [MAC Addressing and ARP](./theory/mac-addressing-arp.md)
 
 ## 🧪 Lab Exercises
+- [Lab 00: Physical Connectivity and Auto-MDIX](./labs/lab00-physical-connectivity.md)
 - [Lab 01: Switch Configuration](./labs/lab01-switch-config.md)
 - [Lab 02: VLAN Configuration](./labs/lab02-vlan-config.md)
 
@@ -63,6 +64,7 @@ graph TD
 - [Quiz: Ethernet and Switching](./quiz/ethernet-switching-quiz.md)
 
 ## 🔗 Additional Resources
+- [👨‍🏫 Lecturer Guide: Session 03](./LECTURER_GUIDE.md)
 - [Ethernet Standards Reference](./resources/ethernet-standards.md)
 - [Switch Commands Cheat Sheet](./resources/switch-commands.md)
 
