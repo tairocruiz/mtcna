@@ -59,11 +59,6 @@ As data travels down the layers, headers are added. Each layer refers to the dat
 | **Data Link** | Frame | MAC Addresses, Ethernet |
 | **Physical** | Bits | Voltage, Light, Radio Waves |
 
-### 3. Data Encapsulation
-The process of wrapping data with protocol information at each layer.
-- **Encapsulation**: Moving down (sending).
-- **De-encapsulation**: Moving up (receiving).
-
 ---
 
 ## 📖 Theory Notes
@@ -73,16 +68,15 @@ The process of wrapping data with protocol information at each layer.
 - [Data Encapsulation Process](./theory/data-encapsulation.md)
 
 ## 🧪 Lab Exercises
-- [Lab 08: Protocol Analysis](./labs/lab08-protocol-analysis.md)
-- [Lab 09: Wireshark Packet Capture](./labs/lab09-wireshark.md)
-- [Lab 10: Data Encapsulation Simulation](./labs/lab10-data-encapsulation-simulation.md)
-- [Lab 11: Protocol Analysis with Wireshark](./labs/lab11-wireshark-analysis.md)
-- [Lab 12: Network Performance Analysis](./labs/lab12-performance-analysis.md)
+- [Lab 05: Data Encapsulation Simulation](./labs/lab05-data-encapsulation-simulation.md)
+- [Lab 06: Wireshark Protocol Analysis](./labs/lab06-wireshark-analysis.md)
+- [Lab 07: Network Performance Analysis](./labs/lab07-performance-analysis.md)
 
 ## 📝 Practice Questions
 - [Quiz: OSI Model and TCP/IP](./quiz/osi-tcpip-quiz.md)
 
 ## 🔗 Additional Resources
+- [👨‍🏫 Lecturer Guide: Session 02](./LECTURER_GUIDE.md)
 - [Protocol Reference Guide](./resources/protocol-reference.md)
 - [Layer Functions Cheat Sheet](./resources/layer-functions.md)
 

@@ -1,175 +1,83 @@
 # OSI Model Deep Dive
 
-## What is the OSI Model?
+> [!IMPORTANT]
+> The OSI (Open Systems Interconnection) model is the universal language of computer networking. It allows different systems to communicate regardless of their underlying architecture. In the MTCNA track, this is the most critical theoretical framework you will learn.
 
-The **Open Systems Interconnection (OSI)** model is a conceptual framework used to describe how data flows between network devices. Developed by the International Organization for Standardization (ISO) in 1984, it provides a standardized way to understand network communication.
+## The 7 Layers of OSI
 
-## Why Use the OSI Model?
+Networking professionals use the OSI model to troubleshoot complex issues by "isolating the layer" where the problem occurs.
 
-### 1. **Standardization**
-- Common language for network professionals
-- Vendor-independent framework
-- Consistent troubleshooting methodology
+### 7. Application Layer
+- **Purpose**: Interface between the human and the network.
+- **Functions**: User interface for network services, authentication, and authorization.
+- **Protocols**: HTTP, DNS, FTP, SMTP.
+- **MikroTik Context**: When you configure a **DNS Server** or **Web Proxy** in RouterOS, you are working at Layer 7.
 
-### 2. **Troubleshooting**
-- Isolate problems to specific layers
-- Systematic approach to network issues
-- Clear separation of concerns
+### 6. Presentation Layer
+- **Purpose**: Data formatting, encryption, and compression.
+- **Functions**: Ensuring data is readable by the receiving system (ASCII, JPEG, SSL/TLS).
+- **MikroTik Context**: **SSL/TLS** encryption for the WebFig interface or **API-SSL** happens here.
 
-### 3. **Learning Tool**
-- Understand complex networking concepts
-- Visualize data flow through networks
-- Foundation for advanced networking
+### 5. Session Layer
+- **Purpose**: Establishing, managing, and terminating sessions.
+- **Functions**: Synchronization, checkpointing, and recovery.
+- **MikroTik Context**: Managing **PPPoE** sessions or user login states in the **Hotspot** service.
 
-## The Seven Layers
+### 4. Transport Layer
+- **Purpose**: End-to-end communication and error recovery.
+- **Functions**: Segmentation, flow control, and port addressing.
+- **Protocols**: TCP (Reliable), UDP (Fast), QUIC.
+- **MikroTik Context**: **Firewall Filter Rules** often use Port Numbers (80, 443, 8291 for Winbox) which are Layer 4 identifiers.
 
-### **Layer 7: Application Layer**
-**Purpose:** Provides network services directly to end-user applications
+### 3. Network Layer
+- **Purpose**: Logical addressing and routing.
+- **Functions**: Routing, path determination, and logical addressing (IP).
+- **Protocols**: IP (IPv4/IPv6), ICMP, OSPF, BGP.
+- **MikroTik Context**: This is the heart of a router. **Routing Tables**, **IP Addresses**, and **Static Routes** live here.
 
-**Functions:**
-- User interface for network services
-- Application protocols (HTTP, FTP, SMTP, DNS)
-- Data formatting and presentation
-- Authentication and authorization
+### 2. Data Link Layer
+- **Purpose**: Physical addressing (MAC) and hardware-to-hardware communication.
+- **Functions**: Error detection (CRC), framing, and media access control.
+- **MikroTik Context**: **Bridges**, **Switches**, and **VLANs** operate at Layer 2.
 
-**Examples:**
-- Web browsers (HTTP/HTTPS)
-- Email clients (SMTP, POP3, IMAP)
-- File transfer (FTP, SFTP)
-- Domain name resolution (DNS)
+### 1. Physical Layer
+- **Purpose**: Transmission of raw bits over a medium.
+- **Functions**: Bit transmission, signal encoding, and physical topology.
+- **MikroTik Context**: The **Ethernet ports**, **SFP modules**, **Cables**, and **Wireless frequencies** you configure in the `Wireless` menu.
 
-**Protocols:** HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, DHCP, SNMP
+---
 
-### **Layer 6: Presentation Layer**
-**Purpose:** Ensures data is readable by the receiving system
+## 💡 Pro Tip: Troubleshooting with OSI
+When a network is down, start from the bottom:
+1. **Layer 1 (Physical)**: Is the cable plugged in? (Check `Interfaces` tab in Winbox for 'R' status).
+2. **Layer 2 (Data Link)**: Can I see the neighbor? (Check `IP` -> `Neighbors` in Winbox).
+3. **Layer 3 (Network)**: Can I ping the Gateway IP?
+4. **Layer 4-7 (App/Service)**: Is the port open? Is the service (e.g., DNS) running?
 
-**Functions:**
-- Data translation and formatting
-- Character encoding (ASCII, Unicode)
-- Data compression and encryption
-- Media formatting (JPEG, MPEG, GIF)
+---
 
-**Examples:**
-- SSL/TLS encryption
-- Data compression
-- Character set conversion
-- Media format conversion
+## 📅 PDU (Protocol Data Unit) Reference
+| Layer | PDU Name | Identifier |
+| :--- | :--- | :--- |
+| **Layer 7-5** | Data | Service Port |
+| **Layer 4** | Segment (TCP) / Datagram (UDP) | Port Number |
+| **Layer 3** | Packet | IP Address |
+| **Layer 2** | Frame | MAC Address |
+| **Layer 1** | Bits | Voltage / Light |
 
-**Protocols:** SSL, TLS, JPEG, MPEG, ASCII, Unicode
+---
 
-### **Layer 5: Session Layer**
-**Purpose:** Establishes, manages, and terminates connections between applications
+## Mnemonics to Remember the Layers
 
-**Functions:**
-- Session establishment and termination
-- Session management and synchronization
-- Checkpointing and recovery
-- Authentication and reconnection
-
-**Examples:**
-- Database connections
-- Remote procedure calls (RPC)
-- NetBIOS sessions
-- SQL sessions
-
-**Protocols:** NetBIOS, RPC, SQL, NFS
-
-### **Layer 4: Transport Layer**
-**Purpose:** Ensures reliable data delivery between applications
-
-**Functions:**
-- End-to-end communication
-- Flow control and error recovery
-- Segmentation and reassembly
-- Connection-oriented vs connectionless services
-
-**Examples:**
-- TCP (reliable, connection-oriented)
-- UDP (unreliable, connectionless)
-- Port addressing
-- Quality of service
-
-**Protocols:** TCP, UDP, QUIC, SCTP, DCCP
-
-### **Layer 3: Network Layer**
-**Purpose:** Provides logical addressing and routing
-
-**Functions:**
-- Logical addressing (IP addresses)
-- Routing and path determination
-- Packet forwarding
-- Network-to-network communication
-
-**Examples:**
-- IP addressing (IPv4, IPv6)
-- Routing protocols (OSPF, BGP, RIP)
-- Packet fragmentation
-- Quality of service marking
-
-**Protocols:** IP, ICMP, IGMP, OSPF, BGP, RIP, EIGRP
-
-### **Layer 2: Data Link Layer**
-**Purpose:** Provides reliable data transfer across physical links
-
-**Functions:**
-- Physical addressing (MAC addresses)
-- Error detection and correction
-- Flow control
-- Media access control
-
-**Examples:**
-- Ethernet frames
-- MAC addressing
-- Error checking (CRC)
-- Switching and bridging
-
-**Protocols:** Ethernet, Wi-Fi (802.11), PPP, Frame Relay, ATM
-
-### **Layer 1: Physical Layer**
-**Purpose:** Transmits raw bits over physical media
-
-**Functions:**
-- Physical media specifications
-- Bit transmission and reception
-- Signal encoding and modulation
-- Physical topology
-
-**Examples:**
-- Cables (copper, fiber)
-- Network adapters
-- Hubs and repeaters
-- Physical connectors
-
-**Protocols:** Ethernet (10/100/1000 Mbps), Wi-Fi, Bluetooth, USB
-
-## Layer Interaction
-
-### **Data Flow Process**
-1. **Encapsulation:** Data moves down through layers, each adding headers
-2. **Transmission:** Physical layer sends data across media
-3. **De-encapsulation:** Data moves up through layers, each removing headers
-
-### **PDU (Protocol Data Unit) Names**
-- **Layer 7:** Data
-- **Layer 6:** Data
-- **Layer 5:** Data
-- **Layer 4:** Segment (TCP) / Datagram (UDP)
-- **Layer 3:** Packet
-- **Layer 2:** Frame
-- **Layer 1:** Bits
-
-## Mnemonics for Remembering Layers
-
-### **Top to Bottom:**
-"**A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing"
-
-### **Bottom to Top:**
-"**P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way"
+| Direction | Mnemonic | Layers (7 to 1) |
+| :--- | :--- | :--- |
+| **Top-Down** | **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing | App, Pres, Sess, Tran, Net, Data, Phys |
+| **Bottom-Up** | **P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way | Phys, Data, Net, Tran, Sess, Pres, App |
 
 ---
 
 ## Summary
-
 The OSI model provides a systematic approach to understanding network communication. Each layer has specific responsibilities and interacts with adjacent layers to ensure reliable data transmission. Understanding this model is fundamental to network troubleshooting and design.
 
-**Next:** [TCP/IP Protocol Suite](./tcpip-protocols.md) 
+**Next:** [TCP/IP Protocol Suite](./tcpip-protocols.md)
+ 
