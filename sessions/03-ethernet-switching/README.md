@@ -1,46 +1,52 @@
 # Session 03: Ethernet and Switching Concepts
 
+> [!CAUTION]
+> **Collision Domain vs. Broadcast Domain:**
+> - **Collision Domain**: A segment where two devices can cause a collision if they transmit at the same time. Hubs create one large collision domain; Switches create one per port.
+> - **Broadcast Domain**: A segment where a broadcast message reaches all devices. Switches forward broadcasts; Routers block them (creating separate broadcast domains).
+
 ## 📚 Learning Objectives
 By the end of this session, you will be able to:
-- Understand Ethernet frame structure and addressing
-- Explain how switches work and their forwarding mechanisms
-- Identify different types of Ethernet standards and speeds
-- Understand collision domains and broadcast domains
-- Configure basic switch settings and VLANs
+- **Analyze** the Ethernet frame structure and MAC addressing.
+- **Explain** the three-step forwarding process: Learning, Flooding, and Forwarding.
+- **Differentiate** between Store-and-Forward and Cut-Through switching.
+- **Understand** the impact of Collision and Broadcast domains on performance.
+- **Implement** basic VLAN segmentation for network isolation.
 
 ---
 
 ## 🎯 Topics Covered
 
-### 1. Ethernet Fundamentals
-- Ethernet frame structure and fields
-- MAC addressing and address types
-- Ethernet standards and speeds
-- CSMA/CD and collision detection
+### 1. The Ethernet Frame
+Ethernet is the most widely used LAN technology. It operates at the Data Link (Layer 2) and Physical (Layer 1) layers.
 
-### 2. Ethernet Frame Structure
-- **Preamble and SFD**
-- **Destination and Source MAC Addresses**
-- **Type/Length Field**
-- **Data Payload**
-- **FCS (Frame Check Sequence)**
+| Field | Size (Bytes) | Description |
+| :--- | :--- | :--- |
+| **Preamble / SFD** | 8 | Synchronizes timing for reception |
+| **Dest MAC** | 6 | Destination hardware address |
+| **Source MAC** | 6 | Source hardware address |
+| **Type / Length** | 2 | Identifies the Upper Layer Protocol (e.g., IPv4) |
+| **Data / Payload** | 46-1500 | The actual data being sent |
+| **FCS** | 4 | Error detection (Cyclic Redundancy Check) |
+
+### 2. Switch Forwarding Logic
+Switches maintain a **MAC Address Table** to make intelligent forwarding decisions.
+
+```mermaid
+graph TD
+    A[Frame Arrives] --> B{Source MAC in Table?}
+    B -- No --> C[Learn: Add MAC + Port to Table]
+    B -- Yes --> D[Update Timestamp]
+    C --> E{Destination MAC in Table?}
+    D --> E
+    E -- No --> F[Flood: Send to all ports except source]
+    E -- Yes --> G[Forward: Send to specific port]
+```
 
 ### 3. MAC Addressing
-- **Unicast, Multicast, and Broadcast Addresses**
-- **OUI (Organizationally Unique Identifier)**
-- **MAC Address Format**
-- **Address Resolution Protocol (ARP)**
-
-### 4. Switching Concepts
-- **Store-and-Forward vs Cut-Through**
-- **MAC Address Table**
-- **Frame Forwarding Process**
-- **Switch Port Types**
-
-### 5. Network Domains
-- **Collision Domains**
-- **Broadcast Domains**
-- **VLANs and Segmentation**
+- **Unicast**: One-to-one communication.
+- **Multicast**: One-to-group communication (e.g., 01-00-5E...).
+- **Broadcast**: One-to-all communication (FF-FF-FF-FF-FF-FF).
 
 ---
 
@@ -63,11 +69,14 @@ By the end of this session, you will be able to:
 ---
 
 ## ⏱️ Estimated Time
-- **Theory:** 75 minutes
-- **Labs:** 60 minutes
-- **Quiz:** 25 minutes
-- **Total:** 160 minutes
+| Activity | Duration |
+| :--- | :--- |
+| **Theory** | 75 minutes |
+| **Labs** | 60 minutes |
+| **Quiz** | 25 minutes |
+| **Total** | **160 minutes** |
 
 ---
 
-**Next Session:** [Session 04: IP Addressing and Subnetting](../04-ip-addressing/) 
+**Next Session:** [Session 04: IP Addressing and Subnetting](../04-ip-addressing/)
+ 

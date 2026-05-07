@@ -1,49 +1,55 @@
 # Session 05: Routing Fundamentals
 
+> [!TIP]
+> **Administrative Distance (AD):**
+> When a router learns about the same network via different sources, it uses AD to determine which one is more trustworthy. Lower AD wins!
+> - **Directly Connected**: 0
+> - **Static Route**: 1
+> - **OSPF**: 110
+> - **RIP**: 120
+
 ## 📚 Learning Objectives
 By the end of this session, you will be able to:
-- Understand the basic concepts of routing and packet forwarding
-- Explain the difference between static and dynamic routing
-- Identify routing table components and their functions
-- Understand routing metrics and path selection
-- Configure basic static routes
+- **Understand** the "Next-Hop" logic used by routers to forward packets.
+- **Explain** how the routing table is built and maintained.
+- **Configure** static and default routes for manual path control.
+- **Evaluate** path selection based on Longest Match, AD, and Metric.
+- **Differentiate** between Distance Vector and Link State routing protocols.
 
 ---
 
 ## 🎯 Topics Covered
 
-### 1. Routing Fundamentals
-- **What is Routing?**
-- **Router Functions and Components**
-- **Packet Forwarding Process**
-- **Routing vs Switching**
+### 1. Routing vs. Switching
+| Feature | Switching (Layer 2) | Routing (Layer 3) |
+| :--- | :--- | :--- |
+| **Logic** | MAC Address Table | Routing Table |
+| **PDU** | Frame | Packet |
+| **Hardware** | Switches | Routers |
+| **Address** | MAC Address (Physical) | IP Address (Logical) |
+| **Broadcast** | Forwards broadcasts | Stops broadcasts |
 
-### 2. Routing Table
-- **Destination Network**
-- **Next Hop**
-- **Interface**
-- **Metric**
-- **Administrative Distance**
+### 2. Path Selection Process
+How a router decides which way to send a packet:
 
-### 3. Static Routing
-- **Default Routes**
-- **Summary Routes**
-- **Floating Static Routes**
-- **Static Route Configuration**
+```mermaid
+graph TD
+    A[Packet Arrives] --> B{Longest Match?}
+    B -- Yes --> C[Match Found]
+    B -- No --> D[Check Default Route]
+    C --> E{Multiple Matches?}
+    E -- Yes --> F{Lowest Administrative Distance?}
+    E -- No --> G[Forward Packet]
+    F -- Yes --> H{Lowest Metric?}
+    F -- No --> I[Use Best AD]
+    H --> J[Use Best Metric]
+```
 
-### 4. Dynamic Routing
-- **Distance Vector vs Link State**
-- **Routing Protocol Types**
-- **Convergence**
-- **Route Redistribution**
-
-### 5. Routing Metrics
-- **Hop Count**
-- **Bandwidth**
-- **Delay**
-- **Reliability**
-- **Load**
-- **Cost**
+### 3. Route Types
+- **Connected**: Directly attached networks.
+- **Static**: Manually configured by the administrator.
+- **Dynamic**: Learned automatically via protocols (OSPF, RIP, BGP).
+- **Default**: The "Gateway of Last Resort" (0.0.0.0/0).
 
 ---
 
@@ -66,11 +72,14 @@ By the end of this session, you will be able to:
 ---
 
 ## ⏱️ Estimated Time
-- **Theory:** 60 minutes
-- **Labs:** 45 minutes
-- **Quiz:** 20 minutes
-- **Total:** 125 minutes
+| Activity | Duration |
+| :--- | :--- |
+| **Theory** | 60 minutes |
+| **Labs** | 45 minutes |
+| **Quiz** | 20 minutes |
+| **Total** | **125 minutes** |
 
 ---
 
-**Next Session:** [Session 06: Introduction to MikroTik and RouterOS](../06-mikrotik-intro/) 
+**Next Session:** [Session 06: Introduction to MikroTik and RouterOS](../06-mikrotik-intro/)
+ 

@@ -1,5 +1,8 @@
 # Networking Fundamentals
 
+> [!IMPORTANT]
+> Networking is the foundation of the modern digital world. For a MikroTik engineer, these fundamentals are the building blocks for every configuration you will ever perform in RouterOS.
+
 ## What is Computer Networking?
 
 **Computer Networking** is the practice of connecting two or more computing devices together to share resources, exchange data, and communicate. Networks enable devices to work together, share information, and access shared resources like printers, files, and internet connections.
@@ -24,37 +27,32 @@
 ### 4. **Cost Efficiency**
 - Reduced hardware costs through sharing
 - Centralized management and maintenance
-- Economies of scale
 
-### 5. **Reliability and Redundancy**
-- Backup systems and failover
-- Distributed processing
-- Load balancing
+---
 
-## Evolution of Networking
+## 🛠️ The MikroTik Connection
+When you work with MikroTik, you aren't just configuring a box; you are managing a node that facilitates these core principles.
+- **Connectivity**: MikroTik provides the physical and logical links.
+- **Security**: RouterOS Firewalls protect the shared resources.
+- **Performance**: Bandwidth management (Queues) ensures fair resource sharing.
 
-### 1960s-1970s: **Early Networks**
-- ARPANET (predecessor to Internet)
-- Mainframe terminals
-- Point-to-point connections
+---
 
-### 1980s: **LAN Development**
-- Ethernet standard (IEEE 802.3)
-- Token Ring networks
-- Personal computers networking
+## ⏱️ Evolution Summary
 
-### 1990s: **Internet Explosion**
-- World Wide Web
-- TCP/IP becomes standard
-- Commercial internet services
+| Era | Focus | Key Technology |
+| :--- | :--- | :--- |
+| **1960s** | Connectivity | ARPANET, Mainframes |
+| **1980s** | Standardization | Ethernet (802.3), TCP/IP |
+| **2000s** | Mobility | Wi-Fi (802.11), Mobile Data |
+| **Modern** | Intelligence | Cloud, IoT, SD-WAN |
 
-### 2000s-Present: **Modern Networking**
-- Wireless networking (Wi-Fi)
-- Mobile networks (3G, 4G, 5G)
-- Cloud computing and virtualization
-- Internet of Things (IoT)
+---
 
 ## Key Networking Principles
+
+> [!TIP]
+> **Scalability** is a key feature of MikroTik. You can start with a small hAP lite for a home and move to a massive CCR (Cloud Core Router) for an ISP using the exact same RouterOS interface.
 
 ### 1. **Connectivity**
 Networks must provide reliable connections between devices.
@@ -74,7 +72,6 @@ Networks should be easy to configure, monitor, and troubleshoot.
 ---
 
 ## Summary
-
 Computer networking is essential in today's digital world, enabling communication, resource sharing, and collaboration. Understanding these fundamental concepts provides the foundation for learning more advanced networking topics and working with MikroTik RouterOS.
 
-**Next:** [Network Types and Topologies](./network-types-topologies.md)
+**Next:** [Network Types and Topologies](./network-types-topologies.md)

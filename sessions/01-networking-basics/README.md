@@ -1,47 +1,62 @@
 # Session 01: Introduction to Networking
 
+> [!IMPORTANT]
+> Computer networking is the backbone of modern technology. Understanding its core principles is essential for any IT professional, especially when working with versatile systems like MikroTik RouterOS.
+
 ## 📚 Learning Objectives
 By the end of this session, you will be able to:
-- Understand what computer networking is and why it's important
-- Identify different types of networks (LAN, WAN, MAN, PAN)
-- Recognize basic network components and their roles
-- Understand network topologies and their characteristics
-- Grasp fundamental networking concepts and terminology
+- **Understand** the fundamental purpose of computer networking.
+- **Identify** network types: PAN, LAN, MAN, and WAN.
+- **Recognize** hardware components (End vs. Intermediary devices).
+- **Visualize** various network topologies and their trade-offs.
+- **Master** basic terminology: Bandwidth, Latency, and Protocols.
 
 ---
 
 ## 🎯 Topics Covered
 
 ### 1. What is Computer Networking?
-- Definition and purpose of computer networks
-- Benefits of networking
-- Evolution of networking
+Networking is the practice of connecting computers and other devices together to share resources and information.
+- **Purpose**: Resource sharing, communication, data storage, and security.
+- **Evolution**: From mainframe terminals to the globally interconnected Internet.
 
 ### 2. Types of Networks
-- **PAN (Personal Area Network)**
-- **LAN (Local Area Network)**
-- **MAN (Metropolitan Area Network)**
-- **WAN (Wide Area Network)**
-- **Internet vs Intranet vs Extranet**
+Networks are often categorized by their geographical scale:
+| Type | Description | Example |
+| :--- | :--- | :--- |
+| **PAN** | Personal Area Network | Bluetooth connection between phone and watch |
+| **LAN** | Local Area Network | Home or office network |
+| **MAN** | Metropolitan Area Network | City-wide network (e.g., fiber optics across a campus) |
+| **WAN** | Wide Area Network | The Internet or globally connected offices |
 
-### 3. Network Components
-- **End Devices** (Computers, Servers, Printers, IP Phones)
-- **Intermediary Devices** (Switches, Routers, Access Points, Firewalls)
-- **Network Media** (Cables, Wireless)
+### 3. Network Topologies
+The physical or logical arrangement of devices in a network.
 
-### 4. Network Topologies
-- **Physical vs Logical Topologies**
-- **Bus Topology**
-- **Star Topology**
-- **Ring Topology**
-- **Mesh Topology**
-- **Hybrid Topologies**
+```mermaid
+graph TD
+    subgraph Topologies
+    Bus[Bus: Single backbone cable]
+    Star[Star: Central hub or switch]
+    Mesh[Mesh: Multiple redundant paths]
+    Ring[Ring: Circular path]
+    end
+    
+    Star --- Device1
+    Star --- Device2
+    Star --- Device3
+    
+    Mesh --- M1
+    Mesh --- M2
+    Mesh --- M3
+    M1 --- M2
+    M2 --- M3
+    M3 --- M1
+```
 
-### 5. Basic Networking Concepts
-- **Client-Server vs Peer-to-Peer**
-- **Protocols and Standards**
-- **Bandwidth and Throughput**
-- **Latency and Jitter**
+### 4. Network Components
+- **End Devices**: The source or destination of a message (PCs, Servers, VoIP Phones).
+- **Intermediary Devices**: Connect end devices or networks (Routers, Switches, Firewalls).
+- **Network Media**: The path for message travel (Copper, Fiber, Wireless).
 
 ---
 
@@ -61,17 +76,20 @@ By the end of this session, you will be able to:
 - [Quiz: Networking Basics](./quiz/networking-basics-quiz.md)
 
 ## 🔗 Additional Resources
+- [👨‍🏫 Lecturer Guide: Session 01](./LECTURER_GUIDE.md)
 - [Glossary of Terms](./resources/glossary.md)
 - [Recommended Reading](./resources/reading-list.md)
 
 ---
 
 ## ⏱️ Estimated Time
-- **Theory:** 45 minutes
-- **Labs:** 30 minutes
-- **Quiz:** 15 minutes
-- **Total:** 90 minutes
+| Activity | Duration |
+| :--- | :--- |
+| **Theory** | 45 minutes |
+| **Labs** | 30 minutes |
+| **Quiz** | 15 minutes |
+| **Total** | **90 minutes** |
 
 ---
 
-**Next Session:** [Session 02: OSI Model and TCP/IP Stack](../02-osi-tcpip/)
+**Next Session:** [Session 02: OSI Model and TCP/IP Stack](../02-osi-tcpip/)

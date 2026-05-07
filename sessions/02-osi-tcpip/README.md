@@ -1,51 +1,68 @@
 # Session 02: OSI Model and TCP/IP Stack
 
+> [!TIP]
+> **Mnemonic for OSI Layers (Top to Bottom):**
+> **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing
+> (Application, Presentation, Session, Transport, Network, Data Link, Physical)
+
 ## 📚 Learning Objectives
 By the end of this session, you will be able to:
-- Understand the OSI (Open Systems Interconnection) model and its seven layers
-- Explain the TCP/IP protocol suite and its four layers
-- Compare and contrast OSI vs TCP/IP models
-- Identify protocols and their corresponding layers
-- Understand data encapsulation and de-encapsulation processes
+- **Visualize** the 7-layer OSI model and its practical applications.
+- **Compare** the OSI model with the simplified 4-layer TCP/IP stack.
+- **Identify** which protocols (IP, TCP, HTTP) operate at which layers.
+- **Understand** the "Encapsulation" process as data moves through the stack.
+- **Master** Protocol Data Units (PDUs) terminology.
 
 ---
 
 ## 🎯 Topics Covered
 
-### 1. OSI Model Overview
-- Purpose and benefits of the OSI model
-- Seven-layer architecture
-- Layer responsibilities and functions
+### 1. OSI vs. TCP/IP Models
+The OSI model is a theoretical framework, while TCP/IP is the practical implementation used in today's networks.
 
-### 2. OSI Model Layers (Top to Bottom)
-- **Layer 7: Application Layer**
-- **Layer 6: Presentation Layer**
-- **Layer 5: Session Layer**
-- **Layer 4: Transport Layer**
-- **Layer 3: Network Layer**
-- **Layer 2: Data Link Layer**
-- **Layer 1: Physical Layer**
+```mermaid
+graph LR
+    subgraph OSI_Model [OSI 7 Layers]
+        L7[Application]
+        L6[Presentation]
+        L5[Session]
+        L4[Transport]
+        L3[Network]
+        L2[Data Link]
+        L1[Physical]
+    end
 
-### 3. TCP/IP Protocol Suite
-- Four-layer model
-- Protocol relationships
-- Internet standards
+    subgraph TCPIP_Model [TCP/IP 4 Layers]
+        T4[Application]
+        T3[Transport]
+        T2[Internet]
+        T1[Network Access]
+    end
 
-### 4. TCP/IP Layers
-- **Application Layer**
-- **Transport Layer**
-- **Internet Layer**
-- **Network Access Layer**
+    L7 --- T4
+    L6 --- T4
+    L5 --- T4
+    L4 --- T3
+    L3 --- T2
+    L2 --- T1
+    L1 --- T1
+```
 
-### 5. Modern Transport Protocols
-- **TCP and UDP fundamentals**
-- **QUIC protocol and HTTP/3**
-- **Protocol comparison and use cases**
+### 2. Protocol Data Units (PDUs)
+As data travels down the layers, headers are added. Each layer refers to the data by a specific name:
 
-### 6. Data Encapsulation
-- How data flows through layers
-- Protocol Data Units (PDUs)
-- Headers and trailers
+| Layer | PDU Name | Examples |
+| :--- | :--- | :--- |
+| **Application** | Data | HTTP, FTP, DNS |
+| **Transport** | Segment (TCP) / Datagram (UDP) | Port Numbers |
+| **Network** | Packet | IP Addresses, ICMP |
+| **Data Link** | Frame | MAC Addresses, Ethernet |
+| **Physical** | Bits | Voltage, Light, Radio Waves |
+
+### 3. Data Encapsulation
+The process of wrapping data with protocol information at each layer.
+- **Encapsulation**: Moving down (sending).
+- **De-encapsulation**: Moving up (receiving).
 
 ---
 
@@ -62,7 +79,6 @@ By the end of this session, you will be able to:
 - [Lab 11: Protocol Analysis with Wireshark](./labs/lab11-wireshark-analysis.md)
 - [Lab 12: Network Performance Analysis](./labs/lab12-performance-analysis.md)
 
-
 ## 📝 Practice Questions
 - [Quiz: OSI Model and TCP/IP](./quiz/osi-tcpip-quiz.md)
 
@@ -73,11 +89,14 @@ By the end of this session, you will be able to:
 ---
 
 ## ⏱️ Estimated Time
-- **Theory:** 60 minutes
-- **Labs:** 45 minutes
-- **Quiz:** 20 minutes
-- **Total:** 125 minutes
+| Activity | Duration |
+| :--- | :--- |
+| **Theory** | 60 minutes |
+| **Labs** | 45 minutes |
+| **Quiz** | 20 minutes |
+| **Total** | **125 minutes** |
 
 ---
 
-**Next Session:** [Session 03: Ethernet and Switching Concepts](../03-ethernet-switching/) 
+**Next Session:** [Session 03: Ethernet and Switching Concepts](../03-ethernet-switching/)
+ 

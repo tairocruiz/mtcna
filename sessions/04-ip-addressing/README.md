@@ -1,46 +1,52 @@
 # Session 04: IP Addressing and Subnetting
 
+> [!NOTE]
+> **Reserved Addresses:**
+> In every subnet, two addresses are reserved and cannot be assigned to hosts:
+> 1. **Network Address**: The first address in the range (Host bits are all 0).
+> 2. **Broadcast Address**: The last address in the range (Host bits are all 1).
+
 ## 📚 Learning Objectives
 By the end of this session, you will be able to:
-- Understand IPv4 addressing and subnetting concepts
-- Calculate subnet masks and network addresses
-- Determine valid host ranges and broadcast addresses
-- Perform subnetting calculations for various network sizes
-- Understand CIDR notation and VLSM
+- **Deconstruct** IPv4 addresses into Network and Host portions.
+- **Calculate** subnets using CIDR notation and binary math.
+- **Identify** valid host ranges and broadcast addresses for any prefix.
+- **Apply** Variable Length Subnet Masking (VLSM) for efficient IP allocation.
+- **Design** a scalable IP addressing scheme for an organization.
 
 ---
 
 ## 🎯 Topics Covered
 
-### 1. IPv4 Addressing Fundamentals
-- **IP Address Structure (32-bit)**
-- **Dotted Decimal Notation**
-- **Network vs Host Portions**
-- **Classful Addressing (A, B, C, D, E)**
+### 1. IPv4 Address Classes (Legacy)
+While we use CIDR today, understanding classes is fundamental:
+| Class | First Octet Range | Default Mask | Use Case |
+| :--- | :--- | :--- | :--- |
+| **A** | 1 - 126 | 255.0.0.0 (/8) | Large Networks |
+| **B** | 128 - 191 | 255.255.0.0 (/16) | Medium Networks |
+| **C** | 192 - 223 | 255.255.255.0 (/24) | Small Networks |
 
-### 2. Subnet Masks
-- **Binary and Decimal Representation**
-- **Default Subnet Masks**
-- **Custom Subnet Masks**
-- **CIDR Notation (/24, /16, etc.)**
+### 2. Subnetting Cheat Sheet
+| CIDR | Subnet Mask | Total Hosts | Usable Hosts |
+| :--- | :--- | :--- | :--- |
+| **/30** | 255.255.255.252 | 4 | 2 |
+| **/29** | 255.255.255.248 | 8 | 6 |
+| **/28** | 255.255.255.240 | 16 | 14 |
+| **/27** | 255.255.255.224 | 32 | 30 |
+| **/26** | 255.255.255.192 | 64 | 62 |
+| **/25** | 255.255.255.128 | 128 | 126 |
+| **/24** | 255.255.255.0 | 256 | 254 |
 
-### 3. Subnetting Concepts
-- **Network Address**
-- **Broadcast Address**
-- **Valid Host Range**
-- **Number of Hosts per Subnet**
+### 3. Calculation Flowchart
 
-### 4. Subnetting Calculations
-- **Binary to Decimal Conversion**
-- **Subnet Mask Calculations**
-- **Network Address Determination**
-- **Host Range Calculations**
-
-### 5. Advanced Subnetting
-- **Variable Length Subnet Masking (VLSM)**
-- **Route Summarization**
-- **Supernetting**
-- **Practical Subnetting Scenarios**
+```mermaid
+graph TD
+    Start[Target Subnet Size?] --> Hosts[Needed Hosts + 2]
+    Hosts --> Power[Find nearest power of 2: 2^n]
+    Power --> HostBits[n = Number of Host Bits]
+    HostBits --> MaskBits[32 - n = Prefix Length /]
+    MaskBits --> Calc[Calculate Network & Broadcast]
+```
 
 ---
 
@@ -63,11 +69,14 @@ By the end of this session, you will be able to:
 ---
 
 ## ⏱️ Estimated Time
-- **Theory:** 90 minutes
-- **Labs:** 75 minutes
-- **Quiz:** 30 minutes
-- **Total:** 195 minutes
+| Activity | Duration |
+| :--- | :--- |
+| **Theory** | 90 minutes |
+| **Labs** | 75 minutes |
+| **Quiz** | 30 minutes |
+| **Total** | **195 minutes** |
 
 ---
 
-**Next Session:** [Session 05: Routing Fundamentals](../05-routing-basics/) 
+**Next Session:** [Session 05: Routing Fundamentals](../05-routing-basics/)
+ 
