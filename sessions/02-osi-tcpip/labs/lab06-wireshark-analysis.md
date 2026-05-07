@@ -20,6 +20,10 @@ This lab will help you:
 
 ---
 
+> [!TIP]
+> **🔬 Theory Proof: The 3-Way Handshake**
+> In this lab, we will "prove" that TCP is reliable by capturing the **SYN, SYN-ACK, and ACK** sequence. If you don't see these three packets, the theory of connection-oriented communication is just a myth!
+
 ## Part 1: Wireshark Interface Mastery
 
 ### Step 1: Wireshark Installation and Setup

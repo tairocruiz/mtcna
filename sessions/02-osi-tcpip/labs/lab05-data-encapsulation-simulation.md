@@ -18,6 +18,10 @@ This lab will demonstrate how data encapsulation works by:
 
 ---
 
+> [!TIP]
+> **🔬 Theory Proof: Data Encapsulation**
+> By following this lab, you will see exactly how the **OSI Layers** work in reality. Every time you expand a section in Wireshark (Ethernet, IP, TCP), you are looking at a different layer of the encapsulation process.
+
 ## Part 1: Real Traffic Analysis with Wireshark
 
 ### Step 1: Install and Configure Wireshark

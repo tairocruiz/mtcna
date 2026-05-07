@@ -11,6 +11,10 @@ By the end of this lab, you will be able to:
 
 ---
 
+> [!TIP]
+> **🔬 Theory Proof: Address Resolution (ARP)**
+> Open Wireshark during this lab. You will see a broadcast packet (`Who has 10.0.0.1? Tell 10.0.0.2`). This proves how the **Data Link Layer** (MAC) finds the **Network Layer** (IP) partner.
+
 ## 🛠️ Equipment Needed
 - Two MikroTik Routers (any model with Ethernet ports).
 - One Straight-through Ethernet cable (Standard UTP).
